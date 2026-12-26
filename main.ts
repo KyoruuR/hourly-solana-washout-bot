@@ -19,8 +19,12 @@
 //   - Total target exposure is capped at 60% of equity (scaled down
 //     proportionally); the rest stays in cash.
 //   - Rebalance toward targets with an asymmetric band: buy when more
-//     than 0.8% of equity below target, sell only when more than 2.4%
+//     than 1.0% of equity below target, sell only when more than 3.0%
 //     above target, so bounce exits are slower than washout entries.
+//     The band was widened from 0.8% after the first dev grade: fees
+//     were over half the small net loss across 54 trades, so small
+//     top-ups cost more than they earn, while washout entries (whose
+//     target gaps are far larger than the band) are unaffected.
 //   - Momentum chasing was tested and rejected: it bought strength that
 //     mean-reverted on hourly bars and hurt both directions of the dev
 //     window. No shorts, no leverage, no clock, no randomness.
@@ -43,7 +47,7 @@ const DIP_MAX = 0.18;
 const CAP_SYM = 0.22;
 const MAX_EXP = 0.60;
 const REBAL = 4;
-const BAND = 0.008;
+const BAND = 0.010; // widened from 0.008: cut fee-eating small top-ups
 const SELL_MULT = 3;
 const MAX_SLIPPAGE_BPS = 800;
 
